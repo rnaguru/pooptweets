@@ -80,10 +80,18 @@ jobs:
           remotes::install_version("bskyr", version = "0.2.0", repos = "https://cloud.r-project.org")
         shell: Rscript {0}
 
-      - name: Install ern from GitHub
-        run: |
-          remotes::install_github("rnaguru/ern")
+              - name: Install ern from GitHub
         shell: Rscript {0}
+        run: |
+          options(warn = 2)
+          remotes::install_github(
+            "rnaguru/ern",
+            force = TRUE,
+            upgrade = "never",
+            quiet = FALSE
+          )
+          library(ern)
+          print(packageVersion("ern"))
 
       - name: Run the R script
         run: Rscript ottawacov2tweet.R
