@@ -83,7 +83,7 @@ jobs:
       - name: Install ern from GitHub
         run: |
           remotes::install_github("rnaguru/ern")
-          shell: Rscript {0}
+        shell: Rscript {0}
 
       - name: Run the R script
         run: Rscript ottawacov2tweet.R
